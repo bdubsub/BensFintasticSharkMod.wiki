@@ -1,1 +1,1 @@
-<img width="800" height="800" alt="Modrinth Logo" src="https://github.com/user-attachments/assets/9a33ea2e-e860-46df-949c-074e320536ab" />
+## <img width="800" height="800" alt="Modrinth Logo" src="https://github.com/user-attachments/assets/c60eca0e-1e20-4266-a325-5757f2868b4a" />
