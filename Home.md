@@ -1,1 +1,1 @@
-Welcome to the BensFintasticSharkMod wiki!
+Welcome to the **Official Wiki** for **Ben's Fintastic Sharks**!
