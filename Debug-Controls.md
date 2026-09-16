@@ -43,6 +43,12 @@ Use these commands for feedback and recovery:
 
 Selection, arrival, waiting, resumed movement, pauses, releases, recovery, and rejected interactions are reported in chat and in the action bar. A status page shows selected, following, waiting, and paused counts. Putting the stick away, moving too far away, logging out, changing dimensions, or stopping the server releases the owned movement state safely.
 
+## Dive equipment
+
+The four dive armor pieces are available through normal item access and have no crafting recipe in this pass. Wearing the complete suit in survival or adventure while touching water enables seabed movement with ordinary gravity, grounded jumping, and normal water block interaction. The suit stores a server-owned oxygen reserve for five minutes of submerged use. Real breathable air refills the reserve. Partial suits, dry players, creative mode, spectator mode, and external breathing effects use vanilla oxygen behavior.
+
+The dive armor state is server authoritative and is synchronized to the owning client. If the client reports stale or unsupported state, the server keeps the reserve safe and returns to vanilla behavior until the state is valid again.
+
 ## Capture and rendering diagnostics
 
 ```text
