@@ -41,13 +41,13 @@ Use these commands for feedback and recovery:
 /bfs debug followme stop [recipient]
 ```
 
-Selection, arrival, waiting, resumed movement, pauses, releases, recovery, and rejected interactions are reported in chat and in the action bar. A status page shows selected, following, waiting, and paused counts. Putting the stick away, moving too far away, logging out, changing dimensions, or stopping the server releases the owned movement state safely.
+Selection, arrival, waiting, resumed movement, pauses, releases, recovery, and rejected interactions are reported in chat and in the action bar. Arrival feedback states that the mob remains selected and there is no need to move farther away before clicking it again. A status page shows selected, following, waiting, and paused counts. Putting the stick away or moving too far away pauses following while retaining membership. Logging out, changing dimensions, or stopping the server releases the affected ownership safely.
 
 ## Dive equipment
 
-The four dive armor pieces are available through normal item access and have no crafting recipe in this pass. Wearing the complete suit in survival or adventure while touching water enables seabed movement with ordinary gravity, grounded jumping, and normal water block interaction. The suit stores a server-owned oxygen reserve for five minutes of submerged use. Real breathable air refills the reserve. Partial suits, dry players, creative mode, spectator mode, and external breathing effects use vanilla oxygen behavior.
+The four dive armor pieces are available through normal item access and have no crafting recipe in this pass. Wearing the complete suit in survival or adventure while touching water enables seabed movement with reduced gravity, grounded jumping and normal collision. Gravity is 0.02 blocks per tick squared, descent is bounded at 0.30 blocks per tick and a grounded jump uses a 0.24 block per tick impulse. Releasing jump rearms the next grounded jump.
 
-The dive armor state is server authoritative and is synchronized to the owning client. If the client reports stale or unsupported state, the server keeps the reserve safe and returns to vanilla behavior until the state is valid again.
+The server owns a 6,000 tick oxygen reserve, equivalent to five minutes at 20 ticks per second. It decrements once per submerged tick without Water Breathing and refills by 20 ticks per tick when the player's eyes are in breathable air. An empty reserve uses normal drowning rules. Removing a piece preserves the remaining reserve. The action bar reports oxygen at bounded intervals, and the owning client receives revisioned snapshots. Stale or unsupported revisions are ignored by the client. See the [Dive Suit reference](https://github.com/bdubsub/BensFintasticSharkMod/blob/1.20.1/docs/test/dive-equipment.md) for eligibility and lifecycle details.
 
 ## Capture and rendering diagnostics
 
